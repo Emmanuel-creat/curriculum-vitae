@@ -2,8 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { symbiosuitsSheets } from "@/lib/symbiosuits";
-import CadSheet from "./CadSheet";
+import { symbiosuitsPlans, symbiosuitsStandards } from "@/lib/symbiosuits";
 
 const ACCENT = "#fb923c";
 
@@ -97,16 +96,46 @@ export default function SymbiosuitsDesign() {
       </Block>
 
       <Block
-        title={fr ? "Mises en plan commentées" : "Annotated drawings"}
+        title={fr ? "Dossier de plans" : "Drawing set"}
         intro={
           fr
-            ? "Rendus et vues orthogonales cotées tirés du modèle 3D. Survolez un repère ou une ligne du tableau pour isoler l'élément."
-            : "Renders and dimensioned orthographic views taken from the 3D model. Hover a mark or a table row to isolate the element."
+            ? "Onze plans tirés du modèle 3D : un plan d'ensemble, une vue éclatée et neuf plans de définition des sous-ensembles, avec coupes hachurées, cotation, cartouche et nomenclature. Cliquez sur un plan pour l'ouvrir en pleine résolution."
+            : "Eleven drawings taken from the 3D model: a general assembly, an exploded view and nine sub-assembly detail drawings, with hatched sections, dimensions, title block and parts list. Click a drawing to open it at full resolution."
         }
       >
-        <div className="space-y-20">
-          {symbiosuitsSheets.map((s) => (
-            <CadSheet key={s.id} sheet={s} accent={ACCENT} />
+        <div className="flex flex-wrap gap-2 mb-8">
+          {symbiosuitsStandards.map((n) => (
+            <span key={n.code} className="brick px-3 py-1.5 text-xs text-chrome-300">
+              <span className="font-mono" style={{ color: ACCENT }}>{n.code}</span> {fr ? n.fr : n.en}
+            </span>
+          ))}
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {symbiosuitsPlans.map((p, i) => (
+            <motion.a
+              key={p.id}
+              href={p.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4 }}
+              className={`brick overflow-hidden flex flex-col group ${i === 0 ? "md:col-span-2" : ""}`}
+            >
+              <div className="bg-white">
+                <img src={p.thumb} alt={`${p.id} ${fr ? p.title.fr : p.title.en}`} loading="lazy" className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]" />
+              </div>
+              <div className="p-4 flex flex-col gap-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-display font-semibold text-chrome-100">{fr ? p.title.fr : p.title.en}</span>
+                  <span className="font-mono text-xs shrink-0" style={{ color: ACCENT }}>
+                    {p.id} · {p.format} · {p.scale}
+                  </span>
+                </div>
+                <p className="text-sm text-chrome-400 leading-snug">{fr ? p.content.fr : p.content.en}</p>
+              </div>
+            </motion.a>
           ))}
         </div>
       </Block>

@@ -1,4 +1,5 @@
 import type { L10n } from "./cad";
+import { symbiosuitsPlans } from "./symbiosuits";
 
 export type GalleryImage = { src: string; alt: L10n; kind: "cad" | "photo" | "render"; credit?: string };
 
@@ -46,15 +47,7 @@ export const symbiosuitsImages: GalleryImage[] = [
   sy("rendu-hanche", "Moteur de hanche et support ajouré", "Hip motor and lightened bracket"),
   sy("rendu-genou", "Genou : moteur, genouillère, bras en treillis", "Knee: motor, knee cap, truss strut"),
   sy("rendu-mollet", "Vérins de cheville à soufflet", "Bellows ankle actuators"),
-  sy("plan-profil", "Plan de profil coté", "Dimensioned side view"),
-  sy("plan-face", "Plan de face coté", "Dimensioned front view"),
-  sy("plan-dos", "Plan arrière coté", "Dimensioned back view"),
-  sy("plan-dessus", "Plan de dessus coté", "Dimensioned top view"),
-  sy("plan-eclate", "Plan en vue éclatée", "Exploded view drawing"),
-  sy("plan-hanche", "Détail de la hanche", "Hip detail"),
-  sy("plan-genou", "Détail du genou", "Knee detail"),
-  sy("plan-botte", "Détail de la botte", "Boot detail"),
-  sy("plan-pack", "Détail du pack dorsal", "Back pack detail"),
+  ...symbiosuitsPlans.map((p) => ({ src: p.thumb, alt: { fr: `${p.id}, ${p.title.fr}`, en: `${p.id}, ${p.title.en}` }, kind: "cad" as const })),
 ];
 
 const mo = (src: string, fr: string, en: string, kind: "cad" | "photo" = "cad"): GalleryImage => ({
