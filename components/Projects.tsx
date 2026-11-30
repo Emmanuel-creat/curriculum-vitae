@@ -8,6 +8,8 @@ import { projectOrder } from "@/lib/projects";
 
 const CARD_KEYS = [
   { key: "caries", slug: "lesions-carieuses" },
+  { key: "femur", slug: "col-du-femur" },
+  { key: "arthrodese", slug: "plaque-arthrodese" },
   { key: "mobilis", slug: "mobilis" },
   { key: "biomemory", slug: "biomemory" },
   { key: "vic2d", slug: "vic2d" },

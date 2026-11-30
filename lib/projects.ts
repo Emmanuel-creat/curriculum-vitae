@@ -23,18 +23,22 @@ export type ProjectContent = {
 
 export const projectOrder: ProjectMeta[] = [
   { slug: "lesions-carieuses", tag: "R&D", accent: "#f87171", order: 1 },
-  { slug: "mobilis", tag: "R&D", accent: "#4ade80", order: 2 },
-  { slug: "biomemory", tag: "R&D", accent: "#22d3ee", order: 3 },
-  { slug: "vic2d", tag: "R&D", accent: "#f472b6", order: 4 },
-  { slug: "symbiosuits", tag: "R&D", accent: "#fb923c", order: 5 },
-  { slug: "scaffold-studio", tag: "R&D", accent: "#2dd4bf", order: 6 },
-  { slug: "calendrier-bti", tag: "Code", accent: "#818cf8", order: 7 },
-  { slug: "arcade-online", tag: "Code", accent: "#facc15", order: 8 },
-  { slug: "safe-screen", tag: "Code", accent: "#c084fc", order: 9 },
+  { slug: "col-du-femur", tag: "R&D", accent: "#a3e635", order: 2 },
+  { slug: "plaque-arthrodese", tag: "R&D", accent: "#60a5fa", order: 3 },
+  { slug: "mobilis", tag: "R&D", accent: "#4ade80", order: 4 },
+  { slug: "biomemory", tag: "R&D", accent: "#22d3ee", order: 5 },
+  { slug: "vic2d", tag: "R&D", accent: "#f472b6", order: 6 },
+  { slug: "symbiosuits", tag: "R&D", accent: "#fb923c", order: 7 },
+  { slug: "scaffold-studio", tag: "R&D", accent: "#2dd4bf", order: 8 },
+  { slug: "calendrier-bti", tag: "Code", accent: "#818cf8", order: 9 },
+  { slug: "arcade-online", tag: "Code", accent: "#facc15", order: 10 },
+  { slug: "safe-screen", tag: "Code", accent: "#c084fc", order: 11 },
 ];
 
 type Slug =
   | "lesions-carieuses"
+  | "col-du-femur"
+  | "plaque-arthrodese"
   | "mobilis"
   | "biomemory"
   | "vic2d"
@@ -124,6 +128,126 @@ export const projectContent: Record<Slug, Record<"fr" | "en", ProjectContent>> =
         "Silicone",
         "Latex",
       ],
+      links: [],
+    },
+  },
+  "col-du-femur": {
+    fr: {
+      title: "Col du fémur",
+      subtitle: "Simulation par éléments finis d'un fémur proximal sous Abaqus · TP M2",
+      period: "Nov. 2026",
+      role: "Chaîne complète : segmentation, maillage, simulation, analyse · TP de modélisation numérique, M2 BTI",
+      status: "Terminé",
+      pitch:
+        "De quel étage peut-on sauter sans se casser le col du fémur ? Un scanner, un maillage et quatre calculs Abaqus pour répondre.",
+      problem:
+        "Le col du fémur est l'une des zones les plus exposées du squelette lors d'une chute. La question posée par le TP est volontairement concrète : jusqu'à quelle hauteur une personne peut-elle sauter sans fracturer le col, si l'on ne compte que sur l'os ? Il faut pour cela construire un modèle numérique du fémur à partir d'images médicales, relier la hauteur de chute à la force transmise à la hanche, puis comparer les déformations calculées aux limites de rupture de l'os cortical.",
+      contribution: [
+        "Segmentation du fémur sous Mimics par seuillage, complétée coupe par coupe pour refermer la cavité médullaire et séparer l'os du bassin.",
+        "Nettoyage et lissage de la surface sous 3-Matic (moins de 2 % de volume perdu), mesures anatomiques : tête de 26,5 mm de rayon, angle cervico-diaphysaire de 129,6°, antéversion de 18,7°.",
+        "Maillage en tétraèdres linéaires C3D4 (moins de 1 000 nœuds), export .inp et mise en données dans Abaqus : os cortical élastique isotrope, E = 17 000 MPa, ν = 0,3.",
+        "Conditions limites : base diaphysaire encastrée, charge répartie sur la tête, point de référence au centre du col relié par un couplage distributing pour relever effort et moment.",
+        "Modèle énergétique reliant la hauteur de chute à la force sur la hanche (chaîne fémur et tibia assimilée à un ressort de 0,5 kN/mm, 35 kg par jambe).",
+        "Exploitation des cartes de von Mises et de déformation principale, critère de rupture en déformation (Schileo et al., 2008), extrapolation linéaire et calcul de la hauteur critique.",
+      ],
+      results: [
+        "Force critique de 43,8 kN au col, soit une chute d'environ 5,5 m pour un os entièrement cortical.",
+        "Saut du 1er étage (3 m, 32,4 kN) : pas de fracture, déformation à 74 % de la limite en traction.",
+        "Saut du 2e étage (6 m, 45,7 kN) : la limite de 0,73 % est dépassée, fracture du col prédite.",
+        "Réponse strictement linéaire : 3,90 MPa et 0,0167 % de déformation par kN, à 0,1 % près sur les quatre calculs.",
+        "Zone critique identifiée : face supérieure du col en traction, base inférieure vers le calcar en von Mises.",
+        "Limites assumées : sans os spongieux ni tissus mous, le modèle surestime la résistance d'un facteur 3 à 4 par rapport aux essais (8 à 12 kN).",
+      ],
+      stack: ["Mimics", "3-Matic", "Abaqus", "Éléments finis", "Maillage C3D4", "Biomécanique osseuse"],
+      links: [],
+    },
+    en: {
+      title: "Femoral neck",
+      subtitle: "Finite element simulation of a proximal femur in Abaqus · M2 lab",
+      period: "Nov. 2026",
+      role: "Full pipeline: segmentation, meshing, simulation, analysis · Numerical modelling lab, M2 BTI",
+      status: "Completed",
+      pitch:
+        "From which floor can you jump without breaking your femoral neck? One CT scan, one mesh and four Abaqus runs to find out.",
+      problem:
+        "The femoral neck is one of the most exposed areas of the skeleton during a fall. The lab question is deliberately concrete: how high can a person jump without fracturing the neck, relying on bone alone? Answering it means building a numerical femur from medical images, linking fall height to the force reaching the hip, then comparing computed strains with the failure limits of cortical bone.",
+      contribution: [
+        "Femur segmentation in Mimics by thresholding, completed slice by slice to close the medullary cavity and separate the bone from the pelvis.",
+        "Surface clean-up and smoothing in 3-Matic (under 2 % volume lost), anatomical measurements: 26.5 mm head radius, 129.6° neck-shaft angle, 18.7° anteversion.",
+        "Linear tetrahedral C3D4 mesh (under 1,000 nodes), .inp export and Abaqus set-up: isotropic elastic cortical bone, E = 17,000 MPa, ν = 0.3.",
+        "Boundary conditions: shaft section fully fixed, load spread over the head, reference point at the neck centre linked by a distributing coupling to read force and moment.",
+        "Energy model linking fall height to hip force (femur and tibia chain treated as a 0.5 kN/mm spring, 35 kg per leg).",
+        "Analysis of von Mises and maximum principal strain maps, strain-based failure criterion (Schileo et al., 2008), linear extrapolation and critical height.",
+      ],
+      results: [
+        "Critical force of 43.8 kN at the neck, i.e. a fall of about 5.5 m for a fully cortical bone.",
+        "Jump from the 1st floor (3 m, 32.4 kN): no fracture, strain at 74 % of the tensile limit.",
+        "Jump from the 2nd floor (6 m, 45.7 kN): the 0.73 % limit is exceeded, neck fracture predicted.",
+        "Strictly linear response: 3.90 MPa and 0.0167 % strain per kN, within 0.1 % across the four runs.",
+        "Critical zone identified: upper face of the neck in tension, lower base near the calcar in von Mises.",
+        "Stated limits: with no cancellous bone or soft tissue, the model overestimates strength 3 to 4 times compared with tests (8 to 12 kN).",
+      ],
+      stack: ["Mimics", "3-Matic", "Abaqus", "Finite elements", "C3D4 mesh", "Bone biomechanics"],
+      links: [],
+    },
+  },
+  "plaque-arthrodese": {
+    fr: {
+      title: "Plaque d'arthrodèse",
+      subtitle: "Implant rachidien sur mesure T12-L1, du scanner au plan de fabrication · TP M2",
+      period: "Nov. 2026",
+      role: "Travail individuel : reconstruction patient, conception de l'implant, dossier fabricant et chirurgien · TP de modélisation numérique, M2 BTI",
+      status: "Terminé",
+      pitch:
+        "Reconstruire la colonne d'une patiente à partir de son scanner, puis dessiner et placer la plaque qui va stabiliser ses deux vertèbres.",
+      problem:
+        "Une patiente présente une hernie discale entre T12 et L1. L'opération prévue est une arthrodèse : le disque est retiré, remplacé par une greffe osseuse, et le segment est stabilisé par une plaque vissée sur les deux vertèbres. Le travail consiste à reconstruire la colonne de la patiente sous Mimics, concevoir la plaque et ses quatre vis sous 3-Matic, la positionner comme le ferait le chirurgien, puis documenter chaque étape pour qu'en cas de problème opératoire on puisse vérifier rapidement que la conception n'en est pas la cause.",
+      contribution: [
+        "Segmentation de la colonne sous Mimics : seuillage osseux, Split Mask et Region Grow pour isoler le rachis des côtes et du bassin.",
+        "Remplissage manuel de l'os spongieux coupe par coupe (Smart Fill) en préservant le canal vertébral et les foramens, puis lissage.",
+        "Modèle 3D avec Wrap réglé à 2 mm : assez pour boucher les lacunes, sans souder les plateaux vertébraux ni faire disparaître l'espace discal.",
+        "Conception de la plaque sous 3-Matic : esquisse 50 x 30 mm, congés de 4 mm contre les tissus mous et les vaisseaux, extrusion à 3 mm.",
+        "Quatre vis de 4 mm (Pins and Holes), deux par vertèbre, têtes modélisées puis fusion en une seule pièce.",
+        "Positionnement antérolatéral sur T12 et L1, soustraction booléenne des trajets de vis dans l'os et contrôle du maillage (Fix Wizard).",
+      ],
+      results: [
+        "Plaque patient-spécifique de 50 x 30 x 3 mm, quatre vis monocorticales entièrement contenues dans les corps vertébraux.",
+        "Choix argumenté de s'écarter du sujet (vis de 10 x 14 mm) : 4 mm de diamètre pour garder de la matière entre trous et bords, 20 à 25 mm de long pour mieux ancrer sans atteindre le canal rachidien.",
+        "Plaque limitée à 50 mm pour ne pas déborder sur les disques adjacents T11-T12 et L1-L2.",
+        "Fiche fabricant : titane Ti-6Al-4V ELI (ISO 5832-3), STL fermé et sans bad contours, bords arrondis et polis côté tissus mous.",
+        "Fiche chirurgien : abord antérolatéral, vis à distance des plateaux, contrôle radioscopique recommandé.",
+        "Rapport illustré de chaque étape, conçu pour la traçabilité de la conception.",
+      ],
+      stack: ["Mimics", "3-Matic", "Segmentation scanner", "Conception d'implant", "Rachis", "Ti-6Al-4V"],
+      links: [],
+    },
+    en: {
+      title: "Spinal fusion plate",
+      subtitle: "Custom T12-L1 spinal implant, from CT scan to manufacturing sheet · M2 lab",
+      period: "Nov. 2026",
+      role: "Individual work: patient reconstruction, implant design, manufacturer and surgeon files · Numerical modelling lab, M2 BTI",
+      status: "Completed",
+      pitch:
+        "Rebuild a patient's spine from her CT scan, then design and place the plate that will hold her two vertebrae together.",
+      problem:
+        "A patient has a herniated disc between T12 and L1. The planned surgery is a fusion: the disc is removed, replaced by a bone graft, and the segment is stabilised by a plate screwed onto both vertebrae. The work is to rebuild the patient's spine in Mimics, design the plate and its four screws in 3-Matic, position it as the surgeon would, then document every step so that if anything goes wrong in surgery, the design can quickly be ruled out as the cause.",
+      contribution: [
+        "Spine segmentation in Mimics: bone thresholding, Split Mask and Region Grow to isolate the spine from the ribs and pelvis.",
+        "Manual filling of cancellous bone slice by slice (Smart Fill), keeping the spinal canal and foramina open, then smoothing.",
+        "3D model with Wrap set to 2 mm: enough to close gaps without fusing the endplates or losing the disc space.",
+        "Plate design in 3-Matic: 50 x 30 mm sketch, 4 mm fillets against soft tissue and vessels, 3 mm extrusion.",
+        "Four 4 mm screws (Pins and Holes), two per vertebra, modelled heads, then merged into a single part.",
+        "Anterolateral placement on T12 and L1, Boolean subtraction of the screw paths in the bone and mesh check (Fix Wizard).",
+      ],
+      results: [
+        "Patient-specific 50 x 30 x 3 mm plate, four monocortical screws fully inside the vertebral bodies.",
+        "Reasoned departure from the brief (10 x 14 mm screws): 4 mm diameter to keep material between holes and edges, 20 to 25 mm length for better anchorage without reaching the spinal canal.",
+        "Plate kept to 50 mm so it does not overlap the adjacent T11-T12 and L1-L2 discs.",
+        "Manufacturer sheet: Ti-6Al-4V ELI titanium (ISO 5832-3), closed STL with no bad contours, rounded and polished edges on the soft tissue side.",
+        "Surgeon sheet: anterolateral approach, screws away from the endplates, fluoroscopic check recommended.",
+        "Illustrated report of every step, built for design traceability.",
+      ],
+      stack: ["Mimics", "3-Matic", "CT segmentation", "Implant design", "Spine", "Ti-6Al-4V"],
       links: [],
     },
   },

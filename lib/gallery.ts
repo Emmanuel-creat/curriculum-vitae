@@ -112,6 +112,42 @@ export const scaffoldImages: GalleryImage[] = [
   sc("ui-cage", "Interface : cage lombaire", "Interface: lumbar cage"),
 ];
 
+const fe = (src: string, fr: string, en: string): GalleryImage => ({
+  src: `/images/col-du-femur/${src}.jpg`,
+  alt: { fr, en },
+  kind: "render",
+});
+
+export const femurImages: GalleryImage[] = [
+  fe("modele", "Modèle Abaqus : base encastrée, charge répartie sur la tête", "Abaqus model: fixed base, load spread over the head"),
+  fe("mises-9345", "Von Mises pour 9 345 N : 36,5 MPa au maximum", "Von Mises at 9,345 N: 36.5 MPa peak"),
+  fe("mises-13500", "Von Mises pour 13 500 N, saut de 0,5 m : 52,6 MPa", "Von Mises at 13,500 N, 0.5 m jump: 52.6 MPa"),
+  fe("mises-18900", "Von Mises pour 18 900 N, saut de 1 m : 73,7 MPa", "Von Mises at 18,900 N, 1 m jump: 73.7 MPa"),
+  fe("mises-32400", "Von Mises pour 32 400 N, 1er étage : 126,3 MPa", "Von Mises at 32,400 N, 1st floor: 126.3 MPa"),
+  fe("emax-9345", "Déformation principale max pour 9 345 N : 0,156 %", "Max principal strain at 9,345 N: 0.156 %"),
+  fe("emax-13500", "Déformation principale max pour 13 500 N : 0,225 %", "Max principal strain at 13,500 N: 0.225 %"),
+  fe("emax-18900", "Déformation principale max pour 18 900 N : 0,316 %", "Max principal strain at 18,900 N: 0.316 %"),
+  fe("emax-32400", "Déformation principale max pour 32 400 N : 0,541 %", "Max principal strain at 32,400 N: 0.541 %"),
+];
+
+const ar = (src: string, fr: string, en: string): GalleryImage => ({
+  src: `/images/arthrodese/${src}.jpg`,
+  alt: { fr, en },
+  kind: "cad",
+});
+
+export const arthrodeseImages: GalleryImage[] = [
+  ar("plaque-positionnee", "Plaque positionnée sur T12 et L1", "Plate positioned on T12 and L1"),
+  ar("plaque-fixee-1", "Plaque fixée, vue antérolatérale", "Fixed plate, anterolateral view"),
+  ar("plaque-fixee-2", "Plaque fixée, vue de face", "Fixed plate, front view"),
+  ar("plaque-vis", "Plaque et quatre vis fusionnées", "Plate and four screws merged"),
+  ar("empreintes-vis", "Empreintes des vis dans les vertèbres (vue en points)", "Screw paths in the vertebrae (point view)"),
+  ar("masque-sagittal", "Masque de segmentation en coupe sagittale", "Segmentation mask, sagittal slice"),
+  ar("colonne-face", "Colonne reconstruite, vue de face", "Rebuilt spine, front view"),
+  ar("colonne-profil", "Colonne reconstruite, vue de profil", "Rebuilt spine, side view"),
+  ar("extrusion", "Extrusion de l'esquisse à 3 mm", "Sketch extruded to 3 mm"),
+];
+
 // Images réelles par projet. Un projet absent garde les cases "bientôt disponible".
 export const galleryImages: Record<string, GalleryImage[]> = {
   "lesions-carieuses": [
@@ -133,6 +169,8 @@ export const galleryImages: Record<string, GalleryImage[]> = {
     p("croquis-3", "Croquis : vue isométrique et clips", "Sketch: isometric view and clips"),
     p("croquis-2", "Croquis : disque semi-rigide et enveloppe latex", "Sketch: semi-rigid disc and latex envelope"),
   ],
+  "col-du-femur": femurImages,
+  "plaque-arthrodese": arthrodeseImages,
   mobilis: mobilisImages,
   vic2d: vic2dImages,
   symbiosuits: symbiosuitsImages,

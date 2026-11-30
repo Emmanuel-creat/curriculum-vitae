@@ -59,6 +59,8 @@ export type Dict = {
     tagCode: string;
     cards: Record<
       | "caries"
+      | "femur"
+      | "arthrodese"
       | "mobilis"
       | "biomemory"
       | "vic2d"
@@ -284,7 +286,7 @@ export const translations: Record<Lang, Dict> = {
       kicker: "Projets",
       title: "Des projets de la conception à la réalisation.",
       subtitle:
-        "Huit projets illustrant mon approche de la recherche, du développement et de la création, à travers deux domaines complémentaires : la R&D biomédicale et le développement logiciel.",
+        "Onze projets illustrant mon approche de la recherche, du développement et de la création, à travers deux domaines complémentaires : la R&D biomédicale et le développement logiciel.",
       viewAll: "Voir tous les projets",
       viewProject: "Découvrir",
       tagRnd: "R&D",
@@ -296,6 +298,20 @@ export const translations: Record<Lang, Dict> = {
           subtitle: "Projet R&D M2 · 2026 → 2027",
           summary:
             "Dispositif de culture bi-chambre qui recrée une carie sur une vraie dent, avec deux milieux parfaitement isolés.",
+        },
+        femur: {
+          tag: "R&D",
+          title: "Col du fémur",
+          subtitle: "TP M2 · Éléments finis sous Abaqus",
+          summary:
+            "Du scanner au calcul Abaqus : à partir de quel étage un saut fracture-t-il le col du fémur ? Réponse : vers 5,5 m pour l'os seul.",
+        },
+        arthrodese: {
+          tag: "R&D",
+          title: "Plaque d'arthrodèse",
+          subtitle: "TP M2 · Implant rachidien sur mesure",
+          summary:
+            "Reconstruction de la colonne d'une patiente sous Mimics, conception et pose virtuelle d'une plaque T12-L1 sous 3-Matic.",
         },
         mobilis: {
           tag: "R&D",
@@ -566,7 +582,7 @@ export const translations: Record<Lang, Dict> = {
       kicker: "Projects",
       title: "Projects from concept to execution.",
       subtitle:
-        "Eight projects showcasing my approach to research, development and creation, across two complementary domains: biomedical R&D and software development.",
+        "Eleven projects showcasing my approach to research, development and creation, across two complementary domains: biomedical R&D and software development.",
       viewAll: "See all projects",
       viewProject: "Explore",
       tagRnd: "R&D",
@@ -578,6 +594,20 @@ export const translations: Record<Lang, Dict> = {
           subtitle: "M2 R&D project · 2026 → 2027",
           summary:
             "A dual-chamber culture device that recreates a cavity on a real tooth, with two fully isolated media.",
+        },
+        femur: {
+          tag: "R&D",
+          title: "Femoral neck",
+          subtitle: "M2 lab · Finite elements in Abaqus",
+          summary:
+            "From CT scan to Abaqus run: from which floor does a jump fracture the femoral neck? Answer: around 5.5 m for bone alone.",
+        },
+        arthrodese: {
+          tag: "R&D",
+          title: "Spinal fusion plate",
+          subtitle: "M2 lab · Custom spinal implant",
+          summary:
+            "Patient spine rebuilt in Mimics, then a T12-L1 plate designed and virtually placed in 3-Matic.",
         },
         mobilis: {
           tag: "R&D",

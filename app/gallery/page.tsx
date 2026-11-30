@@ -8,7 +8,18 @@ import SectionHeader from "@/components/SectionHeader";
 import ImageGrid from "@/components/ImageGrid";
 import { galleryImages } from "@/lib/gallery";
 
-const R_AND_D = ["biomemory", "lesions-carieuses", "mobilis", "vic2d", "symbiosuits", "scaffold-studio"] as const;
+const R_AND_D = ["biomemory", "lesions-carieuses", "col-du-femur", "plaque-arthrodese", "mobilis", "vic2d", "symbiosuits", "scaffold-studio"] as const;
+
+const CARD_KEY = {
+  biomemory: "biomemory",
+  "lesions-carieuses": "caries",
+  "col-du-femur": "femur",
+  "plaque-arthrodese": "arthrodese",
+  mobilis: "mobilis",
+  vic2d: "vic2d",
+  symbiosuits: "symbiosuits",
+  "scaffold-studio": "scaffold",
+} as const;
 
 export default function GalleryPage() {
   const { t, dict, lang } = useI18n();
@@ -25,18 +36,7 @@ export default function GalleryPage() {
         <div className="space-y-24 mt-16">
           {R_AND_D.map((slug) => {
             const meta = projectOrder.find((p) => p.slug === slug)!;
-            const cardKey =
-              slug === "lesions-carieuses"
-                ? "caries"
-                : slug === "mobilis"
-                ? "mobilis"
-                : slug === "biomemory"
-                  ? "biomemory"
-                  : slug === "vic2d"
-                    ? "vic2d"
-                    : slug === "scaffold-studio"
-                      ? "scaffold"
-                      : "symbiosuits";
+            const cardKey = CARD_KEY[slug];
             const card = dict.projects.cards[cardKey];
             return (
               <section key={slug}>
