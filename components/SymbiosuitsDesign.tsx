@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
+import ConfidentialBadge from "./ConfidentialBadge";
 import { symbiosuitsPlans, symbiosuitsStandards } from "@/lib/symbiosuits";
 
 const ACCENT = "#fb923c";
@@ -99,8 +100,8 @@ export default function SymbiosuitsDesign() {
         title={fr ? "Dossier de plans" : "Drawing set"}
         intro={
           fr
-            ? "Onze plans tirés du modèle 3D : un plan d'ensemble, une vue éclatée et neuf plans de définition des sous-ensembles, avec coupes hachurées, cotation, cartouche et nomenclature. Cliquez sur un plan pour l'ouvrir en pleine résolution."
-            : "Eleven drawings taken from the 3D model: a general assembly, an exploded view and nine sub-assembly detail drawings, with hatched sections, dimensions, title block and parts list. Click a drawing to open it at full resolution."
+            ? "Onze plans tirés du modèle 3D : un plan d'ensemble, une vue éclatée et neuf plans de définition des sous-ensembles, avec coupes hachurées, cotation, cartouche et nomenclature. Ces plans sont confidentiels : seul un aperçu flouté est présenté ici."
+            : "Eleven drawings taken from the 3D model: a general assembly, an exploded view and nine sub-assembly detail drawings, with hatched sections, dimensions, title block and parts list. These drawings are confidential: only a blurred preview is shown here."
         }
       >
         <div className="flex flex-wrap gap-2 mb-8">
@@ -112,19 +113,17 @@ export default function SymbiosuitsDesign() {
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {symbiosuitsPlans.map((p, i) => (
-            <motion.a
+            <motion.div
               key={p.id}
-              href={p.src}
-              target="_blank"
-              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4 }}
               className={`brick overflow-hidden flex flex-col group ${i === 0 ? "md:col-span-2" : ""}`}
             >
-              <div className="bg-white">
-                <img src={p.thumb} alt={`${p.id} ${fr ? p.title.fr : p.title.en}`} loading="lazy" className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]" />
+              <div className="bg-white relative overflow-hidden">
+                <img src={p.thumb} alt={`${p.id} ${fr ? p.title.fr : p.title.en}`} loading="lazy" className="w-full h-auto select-none" draggable={false} />
+                <ConfidentialBadge size="lg" />
               </div>
               <div className="p-4 flex flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-3">
@@ -135,7 +134,7 @@ export default function SymbiosuitsDesign() {
                 </div>
                 <p className="text-sm text-chrome-400 leading-snug">{fr ? p.content.fr : p.content.en}</p>
               </div>
-            </motion.a>
+            </motion.div>
           ))}
         </div>
       </Block>
@@ -154,7 +153,8 @@ function Figure({ img, lang, tall, cover }: { img: { src: string; fr: string; en
       className="brick overflow-hidden flex flex-col"
     >
       <div className={`relative bg-gradient-to-b from-[#d5d8dc] to-[#9fa4aa] ${tall ? "aspect-[4/5]" : cover ? "aspect-square" : "aspect-[4/3] lg:aspect-auto lg:flex-1"}`}>
-        <img src={img.src} alt={img[lang]} loading="lazy" className={`absolute inset-0 w-full h-full ${cover ? "object-cover" : "object-contain"}`} />
+        <img src={img.src} alt={img[lang]} loading="lazy" draggable={false} className={`absolute inset-0 w-full h-full select-none ${cover ? "object-cover" : "object-contain"}`} />
+        <ConfidentialBadge size={tall ? "lg" : "sm"} />
       </div>
       <figcaption className="p-3 text-xs text-chrome-400">{img[lang]}</figcaption>
     </motion.figure>

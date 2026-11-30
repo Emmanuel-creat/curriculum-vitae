@@ -1,7 +1,7 @@
 import type { L10n } from "./cad";
 import { symbiosuitsPlans } from "./symbiosuits";
 
-export type GalleryImage = { src: string; alt: L10n; kind: "cad" | "photo" | "render"; credit?: string };
+export type GalleryImage = { src: string; alt: L10n; kind: "cad" | "photo" | "render"; credit?: string; confidential?: boolean };
 
 const c = (src: string, fr: string, en: string): GalleryImage => ({
   src: `/images/caries/${src}.jpg`,
@@ -38,6 +38,7 @@ const sy = (src: string, fr: string, en: string, kind: "cad" | "photo" = "cad"):
   src: `/images/symbiosuits/${src}.jpg`,
   alt: { fr, en },
   kind,
+  confidential: true,
 });
 
 export const symbiosuitsImages: GalleryImage[] = [
@@ -47,7 +48,7 @@ export const symbiosuitsImages: GalleryImage[] = [
   sy("rendu-hanche", "Moteur de hanche et support ajouré", "Hip motor and lightened bracket"),
   sy("rendu-genou", "Genou : moteur, genouillère, bras en treillis", "Knee: motor, knee cap, truss strut"),
   sy("rendu-mollet", "Vérins de cheville à soufflet", "Bellows ankle actuators"),
-  ...symbiosuitsPlans.map((p) => ({ src: p.thumb, alt: { fr: `${p.id}, ${p.title.fr}`, en: `${p.id}, ${p.title.en}` }, kind: "cad" as const })),
+  ...symbiosuitsPlans.map((p) => ({ src: p.thumb, alt: { fr: `${p.id}, ${p.title.fr}`, en: `${p.id}, ${p.title.en}` }, kind: "cad" as const, confidential: true })),
 ];
 
 const mo = (src: string, fr: string, en: string, kind: "cad" | "photo" = "cad"): GalleryImage => ({

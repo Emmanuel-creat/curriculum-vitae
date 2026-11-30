@@ -14,7 +14,7 @@ export type PlanSheet = {
 
 const P = (id: string, format: "A3" | "A2", scale: string, title: L10n, content: L10n): PlanSheet => ({
   id,
-  src: `/images/symbiosuits/plans/${id}.jpg`,
+  src: `/images/symbiosuits/plans/${id}-m.jpg`,
   thumb: `/images/symbiosuits/plans/${id}-m.jpg`,
   format,
   scale,

@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
+import ConfidentialBadge from "./ConfidentialBadge";
 import SafeImg from "./SafeImg";
 import { projectContent, projectOrder, ProjectSlug } from "@/lib/projects";
 
-type Props = { slug: ProjectSlug; heroImage?: string; heroFallback?: string; extra?: React.ReactNode };
+type Props = { slug: ProjectSlug; heroImage?: string; heroFallback?: string; heroConfidential?: boolean; extra?: React.ReactNode };
 
-export default function ProjectPage({ slug, heroImage, heroFallback, extra }: Props) {
+export default function ProjectPage({ slug, heroImage, heroFallback, heroConfidential, extra }: Props) {
   const { t, lang } = useI18n();
   const data = projectContent[slug][lang];
   const meta = projectOrder.find((p) => p.slug === slug)!;
@@ -91,6 +92,7 @@ export default function ProjectPage({ slug, heroImage, heroFallback, extra }: Pr
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent" />
+                  {heroConfidential && <ConfidentialBadge size="lg" />}
                 </div>
               </motion.div>
             )}

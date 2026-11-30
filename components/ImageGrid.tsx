@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import type { GalleryImage } from "@/lib/gallery";
 import SafeImg from "./SafeImg";
+import ConfidentialBadge from "./ConfidentialBadge";
 
 export default function ImageGrid({ images, accent }: { images: GalleryImage[]; accent: string }) {
   const { lang } = useI18n();
@@ -65,6 +66,7 @@ export default function ImageGrid({ images, accent }: { images: GalleryImage[]; 
                     : "object-cover"
               }`}
             />
+            {img.confidential && <ConfidentialBadge />}
             <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink-950/90 via-ink-950/60 to-transparent opacity-0 group-hover:opacity-100 transition">
               <div className="text-xs text-chrome-100 leading-snug">{img.alt[lang]}</div>
               {img.credit && <div className="text-[10px] text-chrome-400 mt-1">© {img.credit}</div>}
@@ -84,13 +86,15 @@ export default function ImageGrid({ images, accent }: { images: GalleryImage[]; 
           aria-modal="true"
           aria-label={current.alt[lang]}
         >
-          <SafeImg
-            key={current.src}
-            src={current.src}
-            alt={current.alt[lang]}
-            className={`max-w-full max-h-[78vh] object-contain ${current.kind === "cad" ? "bg-[#eef1f5] p-4" : ""}`}
-            onClick={(e) => e.stopPropagation()}
-          />
+          <div className="relative max-w-full" onClick={(e) => e.stopPropagation()}>
+            <SafeImg
+              key={current.src}
+              src={current.src}
+              alt={current.alt[lang]}
+              className={`max-w-full max-h-[78vh] object-contain ${current.kind === "cad" ? "bg-[#eef1f5] p-4" : ""}`}
+            />
+            {current.confidential && <ConfidentialBadge size="lg" />}
+          </div>
           <div className="mt-4 text-sm text-chrome-200 text-center max-w-2xl">
             <span className="font-mono mr-2" style={{ color: accent }}>
               {String((open ?? 0) + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}

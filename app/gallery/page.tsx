@@ -67,6 +67,13 @@ export default function GalleryPage() {
                       : "The images and renders of my work at MGA Medtech are confidential. The visuals below come from BioMemory's official website (biomemory.com)."}
                   </p>
                 )}
+                {slug === "symbiosuits" && (
+                  <p className="-mt-4 mb-6 text-sm text-chrome-400 max-w-3xl">
+                    {lang === "fr"
+                      ? "Les rendus CAO et les plans de l'exosquelette sont confidentiels : ils sont présentés floutés."
+                      : "The exoskeleton CAD renders and drawings are confidential: they are shown blurred."}
+                  </p>
+                )}
                 {galleryImages[slug] ? (
                   <ImageGrid images={galleryImages[slug]} accent={meta.accent} />
                 ) : (

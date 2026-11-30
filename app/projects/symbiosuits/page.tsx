@@ -11,6 +11,7 @@ export default function Page() {
     <ProjectPage
       slug="symbiosuits"
       heroImage="/images/symbiosuits/rendu-marche.jpg"
+      heroConfidential
       extra={<SymbiosuitsDesign />}
     />
   );
